@@ -1,51 +1,61 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import { motion, useScroll } from 'framer-motion'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Projects from './components/Projects'
+import Skills from './components/Skills'
+import Contact from './components/Contact'
+import ThreeBackground from './components/ThreeBackground'
+import BackToTop from './components/BackToTop'
+import { LanguageProvider } from './contexts/LanguageContext'
+import { ThemeProvider } from './contexts/ThemeContext'
 
-import {
-  HashRouter as Router,
-  Routes,
-  Route,
-  useLocation,
-} from "react-router-dom";
-import { AnimatePresence } from "motion/react";
-import { Navbar } from "./components/Navbar";
-import { Background } from "./components/Background";
-import { Cursor } from "./components/Cursor";
-import { Home } from "./pages/Home";
-import { About } from "./pages/About";
-import { Work } from "./pages/Work";
-import { Contact } from "./pages/Contact";
-import { LanguageProvider } from "./contexts/LanguageContext";
-
-function AnimatedRoutes() {
-  const location = useLocation();
+function AppContent() {
+  // Captura o progresso da rolagem vertical global do navegador
+  const { scrollYProgress } = useScroll()
 
   return (
-    <AnimatePresence mode="wait">
-      {/* @ts-expect-error - Routes key is required for AnimatePresence but not in types */}
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/work" element={<Work />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-    </AnimatePresence>
-  );
+    <div className="relative min-h-screen text-zinc-100 selection:bg-purple-500/30 selection:text-white transition-colors duration-300">
+      {/* Canvas 3D e Partículas de Fundo (Fixados na Tela) */}
+      <ThreeBackground />
+
+      {/* Menu Superior Flutuante */}
+      <Navbar />
+
+      {/* Barra de Progresso Horizontal de Leitura no Topo */}
+      <motion.div 
+        style={{ scaleX: scrollYProgress }} 
+        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-pink-500 origin-left z-50"
+      />
+
+      {/* Conteúdo Principal Vertical */}
+      <main className="relative z-10 w-full px-4 overflow-x-hidden max-w-6xl mx-auto">
+        {/* Seção Inicial (Sobre) */}
+        <Hero />
+
+        {/* Seção de Projetos */}
+        <Projects />
+
+        {/* Seção de Habilidades */}
+        <Skills />
+
+        {/* Seção de Contato e Rodapé */}
+        <Contact />
+      </main>
+
+      {/* Botão de retorno ao topo com a11y (exclusivo para mobile & desktop ao rolar) */}
+      <BackToTop />
+    </div>
+  )
 }
 
-export default function App() {
+function App() {
   return (
     <LanguageProvider>
-      <Router>
-        <div className="bg-[#050505] min-h-screen text-white overflow-hidden selection:bg-white selection:text-black">
-          <Cursor />
-          <Background />
-          <Navbar />
-          <AnimatedRoutes />
-        </div>
-      </Router>
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
     </LanguageProvider>
-  );
+  )
 }
+
+export default App
