@@ -56,15 +56,13 @@ export default function GlassCard({ children, className = '' }: GlassCardProps) 
         }}
         className={`glass-card relative rounded-2xl p-6 md:p-8 overflow-hidden group ${className}`}
       >
-        {/* Brilho reflexivo móvel no fundo (glare) */}
         <motion.div
           style={{
             background: 'radial-gradient(circle 120px at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.12), transparent)',
-            // Injeta as variáveis de estilo dinâmicas no elemento do DOM
-            // @ts-ignore
-            '--glare-x': glareX,
-            // @ts-ignore
-            '--glare-y': glareY,
+            ...({
+              '--glare-x': glareX,
+              '--glare-y': glareY,
+            } as Record<string, unknown>),
           }}
           className="absolute inset-0 pointer-events-none z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         />

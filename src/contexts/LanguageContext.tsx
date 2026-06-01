@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import { translations } from '../locales/translations'
 import type { Language } from '../locales/translations'
@@ -31,22 +32,22 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Função de tradução que resolve chaves baseadas em caminhos pontuados (ex: 'hero.titleLine1')
   const t = (keyPath: string): string => {
     const keys = keyPath.split('.')
-    let current: any = translations[language]
+    let current: unknown = translations[language]
 
     for (const key of keys) {
       if (current && typeof current === 'object' && key in current) {
-        current = current[key]
+        current = (current as Record<string, unknown>)[key]
       } else {
         // Fallback para inglês se a chave não existir no idioma atual
-        let fallback: any = translations['en']
+        let fallback: unknown = translations['en']
         for (const fKey of keys) {
           if (fallback && typeof fallback === 'object' && fKey in fallback) {
-            fallback = fallback[fKey]
+            fallback = (fallback as Record<string, unknown>)[fKey]
           } else {
             return keyPath // Retorna o próprio caminho como fallback final
           }
         }
-        return fallback
+        return typeof fallback === 'string' ? fallback : keyPath
       }
     }
 

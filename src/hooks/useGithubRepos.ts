@@ -11,6 +11,18 @@ export interface GithubRepo {
   topics: string[]
 }
 
+interface GithubRawRepo {
+  id: number
+  name: string
+  fork: boolean
+  description: string | null
+  stargazers_count: number
+  language: string | null
+  html_url: string
+  homepage: string | null
+  topics?: string[]
+}
+
 export function useGithubRepos(username: string = 'edukamoz') {
   const [repos, setRepos] = useState<GithubRepo[]>([])
   const [loading, setLoading] = useState<boolean>(true)
@@ -31,14 +43,14 @@ export function useGithubRepos(username: string = 'edukamoz') {
           throw new Error(`Erro ao buscar dados do GitHub (Status: ${response.status})`)
         }
 
-        const data = await response.json()
+        const data = (await response.json()) as GithubRawRepo[]
 
         if (active) {
           // Filtra repositórios que não são forks e mapeia os campos necessários
           const mappedRepos: GithubRepo[] = data
-            .filter((repo: any) => !repo.fork)
+            .filter((repo: GithubRawRepo) => !repo.fork)
             .slice(0, 6) // Pega os 6 repositórios mais recentes/ativos
-            .map((repo: any) => ({
+            .map((repo: GithubRawRepo) => ({
               id: repo.id,
               name: repo.name.replace(/-/g, ' ').replace(/_/g, ' '), // deixa o nome mais amigável
               description: repo.description,
@@ -51,9 +63,9 @@ export function useGithubRepos(username: string = 'edukamoz') {
 
           setRepos(mappedRepos)
         }
-      } catch (err: any) {
+      } catch (err) {
         if (active) {
-          setError(err.message || 'Erro desconhecido')
+          setError(err instanceof Error ? err.message : 'Erro desconhecido')
         }
       } finally {
         if (active) {

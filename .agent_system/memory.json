@@ -1,10 +1,10 @@
 {
-  "status_atual": "Otimizações de usabilidade, navegabilidade e infraestrutura de CI/CD implementadas e validadas",
+  "status_atual": "Texturas procedimentais, domo do céu realista, nuvens 3D e cenário de floresta expandido implementados com sucesso e validados",
   "stack_definida": "TypeScript, React, Vite, Tailwind CSS",
   "proximos_passos": [
-    "Iniciar o servidor de desenvolvimento local para testar a rolagem tátil e contraste no Light Mode",
-    "Fazer push no repositório remoto para disparar os workflows do GitHub Actions e verificar o deploy e release",
-    "Apoiar o usuário na customização final do portfólio"
+    "Iniciar o servidor de desenvolvimento local para visualização interativa do novo cenário 3D",
+    "Apoiar o usuário na customização das informações dos seus repositórios no GitHub",
+    "Fazer commit e push do projeto remoto para disparar e validar os workflows de deploy e release"
   ],
   "historico_alteracoes": [
     {
@@ -34,6 +34,18 @@
     {
       "data": "2026-05-26",
       "acao": "Otimização de contrastes de cor no Light Mode, reinserção do ID de âncora de projetos, adição de botões de navegação horizontal (Chevron) na galeria de projetos, e criação de workflows de CI/CD para deploy no GitHub Pages e Releases semânticos baseados no Conventional Commits"
+    },
+    {
+      "data": "2026-06-01",
+      "acao": "Criação do plano de implementação para aprimoramento estético da floresta/montanha 3D usando técnicas de profundidade (sombras físicas, perspectiva atmosférica, sobreposição e variação de malhas)"
+    },
+    {
+      "data": "2026-06-01",
+      "acao": "Implementação completa da paisagem 3D aprimorada (34 instâncias de 3 tipos de árvores low-poly, sombras reais ativadas, fogueira detalhada com pedras, névoa atmosférica reativa e partículas dinâmicas) com build validado sem erros"
+    },
+    {
+      "data": "2026-06-01",
+      "acao": "Implementação completa das melhorias estéticas realistas (texturas procedimentais em runtime, 66 instâncias de árvores, 6 montanhas de fundo com solo 80x80 para telas de computador, domo de céu com degradê realístico diurno, e nuvens 3D volumétricas flutuantes) com build validado sem erros"
     }
   ]
 }
