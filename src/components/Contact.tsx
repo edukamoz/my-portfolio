@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Mail, MessageSquare, ArrowUpRight } from 'lucide-react'
+import { Mail, ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 
 export default function Contact() {
@@ -32,20 +32,19 @@ export default function Contact() {
         {/* Ações de Contato */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a
-            href="mailto:eduardo@email.com"
+            href="mailto:eduardokamoz@gmail.com"
             className="flex items-center gap-2.5 px-8 py-4 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-semibold transition-colors shadow-lg shadow-purple-900/20"
           >
             <Mail className="w-4 h-4" />
             <span>{t('contact.btnEmail')}</span>
           </a>
           <a
-            href="https://wa.me/55000000000"
+            href="https://www.linkedin.com/in/eduardo-kamo/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2.5 px-8 py-4 rounded-full border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 text-[var(--heading-color)] font-semibold transition-all"
           >
-            <MessageSquare className="w-4 h-4" />
-            <span>{t('contact.btnWhatsapp')}</span>
+            <span>{t('contact.btnLinkedin')}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -54,7 +53,7 @@ export default function Contact() {
       {/* Rodapé do Portfólio */}
       <footer className="mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-zinc-500">
         <div>
-          <span>© {new Date().getFullYear()} Eduardo. {t('contact.copyright')}</span>
+          <span>© {new Date().getFullYear()} Eduardo Kamo. {t('contact.copyright')}</span>
         </div>
         <div className="flex items-center gap-6">
           <a href="#" className="hover:text-[var(--heading-color)] transition-colors">{t('contact.top')}</a>

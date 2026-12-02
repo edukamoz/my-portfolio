@@ -32,7 +32,7 @@ export default function Hero() {
           transition={{ duration: 0.6 }}
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold tracking-wide uppercase mb-6"
         >
-          <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           {t('hero.tag')}
         </motion.div>
 

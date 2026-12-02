@@ -1,13 +1,16 @@
+import { lazy, Suspense } from 'react'
 import { motion, useScroll } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
-import ThreeBackground from './components/ThreeBackground'
 import BackToTop from './components/BackToTop'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
+
+// Cena 3D carregada sob demanda: o conteúdo aparece antes do Three.js
+const ThreeBackground = lazy(() => import('./components/ThreeBackground'))
 
 function AppContent() {
   // Captura o progresso da rolagem vertical global do navegador
@@ -16,7 +19,9 @@ function AppContent() {
   return (
     <div className="relative min-h-screen text-zinc-100 selection:bg-purple-500/30 selection:text-white transition-colors duration-300">
       {/* Canvas 3D e Partículas de Fundo (Fixados na Tela) */}
-      <ThreeBackground />
+      <Suspense fallback={null}>
+        <ThreeBackground />
+      </Suspense>
 
       {/* Menu Superior Flutuante */}
       <Navbar />

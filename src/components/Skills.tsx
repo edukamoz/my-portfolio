@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Layout, Cpu, Database, Wrench } from 'lucide-react'
+import { Smartphone, Layout, Database, Wrench } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 
 interface SkillCategory {
@@ -14,23 +14,23 @@ export default function Skills() {
   const categories: SkillCategory[] = [
     {
       titleKey: 'skills.c1',
-      icon: <Layout className="w-5 h-5 text-purple-400" />,
-      skills: ['React', 'TypeScript', 'Next.js', 'Vite', 'HTML5 & CSS3/Sass']
+      icon: <Smartphone className="w-5 h-5 text-purple-400" />,
+      skills: ['React Native', 'Expo', 'TypeScript', 'Android & iOS', 'PWA']
     },
     {
       titleKey: 'skills.c2',
-      icon: <Cpu className="w-5 h-5 text-fuchsia-400" />,
-      skills: ['Tailwind CSS', 'Framer Motion', 'Vanilla CSS', 'Styled Components']
+      icon: <Layout className="w-5 h-5 text-fuchsia-400" />,
+      skills: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Three.js / R3F']
     },
     {
       titleKey: 'skills.c3',
       icon: <Database className="w-5 h-5 text-pink-400" />,
-      skills: ['Three.js', 'React Three Fiber', 'Drei', 'WebGL Basics', 'Spline']
+      skills: ['Node.js', 'Express', 'NestJS', 'Prisma', 'PostgreSQL', 'MongoDB', 'Python']
     },
     {
       titleKey: 'skills.c4',
       icon: <Wrench className="w-5 h-5 text-blue-400" />,
-      skills: ['Git & GitHub', 'NPM/PNPM', 'CI/CD Pipelines', 'ESLint & Prettier', 'a11y Debugging']
+      skills: ['Docker', 'GitHub Actions (CI/CD)', 'Git', 'Jest', 'Cloud (Azure, GCP)']
     }
   ]
 
